@@ -7,7 +7,7 @@ import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CoffeeCulture from './components/CoffeeCulture';
-import KoreanKitchen from './components/KoreanKitchen';
+import ArtisanalKitchen from './components/KoreanKitchen';
 import BrunchClub from './components/BrunchClub';
 import WorkChill from './components/WorkChill';
 import TrendingMenu from './components/TrendingMenu';
@@ -33,7 +33,6 @@ function HashScrollHandler() {
       const id = hash.replace('#', '');
       const element = document.getElementById(id);
       if (element) {
-        // Delay slightly to let the page render or mount completely
         const timer = setTimeout(() => {
           element.scrollIntoView({ behavior: 'smooth' });
         }, 150);
@@ -54,7 +53,7 @@ function HomeView() {
       <Navbar />
       <Hero />
       <CoffeeCulture />
-      <KoreanKitchen />
+      <ArtisanalKitchen />
       <BrunchClub />
       <WorkChill />
       <TrendingMenu />
@@ -108,9 +107,9 @@ export default function App() {
           <Route path="/admin" element={<AdminDashboard />} />
 
           {/* SEO Pages */}
-          <Route path="/best-korean-food-hyderabad" element={<SeoLandingPage />} />
+          <Route path="/gourmet-dining-hyderabad" element={<SeoLandingPage />} />
           <Route path="/best-brunch-cafe-hyderabad" element={<SeoLandingPage />} />
-          <Route path="/coffee-shop-sainikpuri" element={<SeoLandingPage />} />
+          <Route path="/specialty-coffee-hyderabad" element={<SeoLandingPage />} />
           <Route path="/date-cafe-hyderabad" element={<SeoLandingPage />} />
           <Route path="/cafe-for-meetups-hyderabad" element={<SeoLandingPage />} />
           <Route path="/work-friendly-cafe-hyderabad" element={<SeoLandingPage />} />

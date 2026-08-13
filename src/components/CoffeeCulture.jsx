@@ -1,37 +1,14 @@
 import { motion } from 'framer-motion';
 import { Leaf, Flame, Compass } from 'lucide-react';
+import { MENU_DATA } from '../data/menu';
+import { SITE_CONFIG } from '../config/site';
 
-const COFFEE_PRODUCTS = [
-  {
-    name: 'Espresso Romano',
-    notes: 'Dark chocolate, citrus peel, molasses',
-    roast: 'Dark Roast',
-    roastValue: 85,
-    origin: 'Chikmagalur, India',
-    desc: 'Intense and rich, pulled over a sliver of fresh lemon peel to highlight the underlying bright acidity.'
-  },
-  {
-    name: 'Cappuccino Latte',
-    notes: 'Toasted hazelnut, brown sugar, creamy',
-    roast: 'Medium Roast',
-    roastValue: 55,
-    origin: 'Araku Valley, India',
-    desc: 'Silky micro-foam poured over a double shot of our house espresso, creating a velvet-smooth mouthfeel.'
-  },
-  {
-    name: 'Specialty Cold Brew',
-    notes: 'Blueberry, jasmine, sweet honeycomb',
-    roast: 'Light Roast',
-    roastValue: 25,
-    origin: 'Sidamo, Ethiopia',
-    desc: 'Steeped cold for 18 hours to extract maximum floral sweetness and minimize bitterness. served over clear ice.'
-  }
-];
+const FEATURED_COFFEES = MENU_DATA.Coffee.slice(0, 3);
 
 export default function CoffeeCulture() {
   return (
     <section id="coffee-culture" className="section-dark" style={{ overflow: 'hidden' }}>
-      {/* Decorative Floating Beans (Simulated) */}
+      {/* Decorative Floating Beans */}
       <div className="bean-bg-container" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
         {[
           { top: '10%', left: '8%', rotate: 45, scale: 0.8 },
@@ -89,11 +66,11 @@ export default function CoffeeCulture() {
             </h3>
             
             <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '1.1rem', lineHeight: '1.8' }}>
-              At **This Is It Cafe**, we approach coffee as both a science and a ritual. Our beans are responsibly sourced from elite single-origin estates in India and East Africa. 
+              At <strong>{SITE_CONFIG.name}</strong>, we approach coffee as both a science and a ritual. Our beans are responsibly sourced from elite single-origin estates in India and East Africa. 
             </p>
             
             <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '1.1rem', lineHeight: '1.8' }}>
-              We roast in-house in small batches, fine-tuning temperature profiles to preserve the terroir. Whether it's a precise 9bar espresso extraction or a slow, meditative pour-over, we celebrate the culture behind every bean.
+              We roast in-house in small batches, fine-tuning temperature profiles to preserve terroir and character. Whether it's a precise 9bar espresso extraction or a slow pour-over, we celebrate the art behind every bean.
             </p>
 
             {/* Icons Grid */}
@@ -117,9 +94,9 @@ export default function CoffeeCulture() {
 
           {/* Cards Column */}
           <div style={{ gridColumn: 'span 7', display: 'flex', flexDirection: 'column', gap: '2rem' }} className="editorial-cards">
-            {COFFEE_PRODUCTS.map((coffee, index) => (
+            {FEATURED_COFFEES.map((coffee, index) => (
               <motion.div
-                key={coffee.name}
+                key={coffee.id}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -150,16 +127,18 @@ export default function CoffeeCulture() {
                     Roast Level
                   </span>
                   <div style={{ width: '100%', height: '4px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '2px', position: 'relative', marginBottom: '0.5rem' }}>
-                    <div style={{ position: 'absolute', left: 0, top: 0, height: '100%', width: `${coffee.roastValue}%`, backgroundColor: 'var(--accent)', borderRadius: '2px' }} />
-                    <div style={{ position: 'absolute', left: `${coffee.roastValue}%`, top: '-4px', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#FFFFFF', transform: 'translateX(-50%)', border: '2px solid var(--accent)' }} />
+                    <div style={{ position: 'absolute', left: 0, top: 0, height: '100%', width: index === 0 ? '75%' : index === 1 ? '55%' : '30%', backgroundColor: 'var(--accent)', borderRadius: '2px' }} />
                   </div>
                   <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', fontWeight: '600' }}>{coffee.roast}</span>
                 </div>
 
                 {/* Details */}
                 <div>
-                  <h3 style={{ fontFamily: 'var(--font-headings)', fontSize: '1.5rem', fontWeight: '600', marginBottom: '0.5rem', color: '#FFFFFF' }}>{coffee.name}</h3>
-                  <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--accent)', marginBottom: '1rem' }}>Tasting Notes: {coffee.notes}</p>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.4rem' }}>
+                    <h3 style={{ fontFamily: 'var(--font-headings)', fontSize: '1.5rem', fontWeight: '600', color: '#FFFFFF' }}>{coffee.name}</h3>
+                    <span style={{ fontFamily: 'var(--font-menu)', fontWeight: '700', color: 'var(--accent)', fontSize: '1.1rem' }}>{coffee.price}</span>
+                  </div>
+                  <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--accent)', marginBottom: '0.8rem' }}>Notes: {coffee.notes}</p>
                   <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.6)', lineHeight: '1.6' }}>{coffee.desc}</p>
                 </div>
               </motion.div>

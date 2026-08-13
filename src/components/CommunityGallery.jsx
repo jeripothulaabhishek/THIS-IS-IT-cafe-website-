@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 
 const GALLERY_ITEMS = [
-  { image: '/coffee-hero.png', handle: '@coffee_lover_hyd', caption: 'Starting the workday right with single-origin espresso.' },
-  { image: '/garden-hero.png', handle: '@sainikpuri_vibes', caption: 'Fairy lights and coffee dates are unmatched here.' },
-  { image: '/korean-hero.png', handle: '@foodie_journey', caption: 'Legit the best Korean Fried Chicken in Secunderabad!' },
-  { image: '/brunch-main.png', handle: '@brunch_queen', caption: 'Poached perfection. Turkish Eggs for breakfast today!' },
-  { image: '/coffee-hero.png', handle: '@work_from_anywhere', caption: 'High-speed internet + power outlets = remote work heaven.' },
-  { image: '/garden-hero.png', handle: '@this_is_it_fan', caption: 'A peaceful green escape right in the middle of Vayupuri.' }
+  { image: '/coffee-hero.png', handle: '@coffee_enthusiast', caption: 'Starting the workday with single-origin Ember Signature Latte.' },
+  { image: '/garden-hero.png', handle: '@banjara_vibes', caption: 'Warm lighting and oak interiors are unmatched here.' },
+  { image: '/dining-hero.png', handle: '@foodie_journal', caption: 'Creamy truffle pasta served to absolute perfection!' },
+  { image: '/brunch-main.png', handle: '@brunch_diaries', caption: 'Poached avocado sourdough toast for breakfast today.' },
+  { image: '/dessert-main.png', handle: '@sweet_tooth_hyd', caption: 'Burnt basque cheesecake paired with warm pour-over coffee.' },
+  { image: '/coffee-hero.png', handle: '@remote_work_hub', caption: 'High-speed internet + power outlets = creative flow.' }
 ];
 
 export default function CommunityGallery() {
@@ -16,7 +16,7 @@ export default function CommunityGallery() {
         
         {/* Section Header */}
         <div className="section-title-container">
-          <span className="section-subtitle" style={{ color: 'var(--highlight)' }}>Loved By 2,300+ Guests</span>
+          <span className="section-subtitle" style={{ color: 'var(--highlight)' }}>Loved By 2,500+ Guests</span>
           <h2 className="section-title" style={{ color: 'var(--text-dark)' }}>
             The Community <span>Wall</span>
           </h2>

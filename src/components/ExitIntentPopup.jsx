@@ -11,15 +11,14 @@ export default function ExitIntentPopup() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    // Check session storage to avoid annoying repeat popups in the same browser session
-    const hasSeenPopup = sessionStorage.getItem('this_is_it_seen_exit_popup');
+    // Check session storage to avoid repeat popups in the same browser session
+    const hasSeenPopup = sessionStorage.getItem('ember_oak_seen_exit_popup');
     
     if (!hasSeenPopup) {
       const handleMouseLeave = (e) => {
-        // e.clientY < 50 indicates cursor moved above the viewport/towards browser chrome
         if (e.clientY < 50) {
           setShow(true);
-          sessionStorage.setItem('this_is_it_seen_exit_popup', 'true');
+          sessionStorage.setItem('ember_oak_seen_exit_popup', 'true');
           document.removeEventListener('mouseleave', handleMouseLeave);
         }
       };
@@ -49,7 +48,7 @@ export default function ExitIntentPopup() {
   };
 
   const handleCopyCode = () => {
-    navigator.clipboard.writeText('COFFEE10');
+    navigator.clipboard.writeText('EMBER10');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -137,7 +136,7 @@ export default function ExitIntentPopup() {
             </h3>
 
             <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)', lineHeight: '1.6', marginBottom: '2rem' }}>
-              Subscribe your email today and unlock a **10% discount voucher** valid on your next gourmet brunch, specialty coffee, or Korean wings!
+              Subscribe your email today and unlock a <strong>10% discount voucher</strong> valid on your next gourmet brunch, specialty coffee, or truffle pasta!
             </p>
 
             {subscribed ? (
@@ -152,11 +151,11 @@ export default function ExitIntentPopup() {
                 }}
               >
                 <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: '0.5rem' }}>
-                  Use this promo code at checkout:
+                  Use this demo promo code:
                 </span>
                 <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', alignItems: 'center' }}>
                   <span style={{ fontFamily: 'var(--font-menu)', fontSize: '1.5rem', fontWeight: '700', color: '#FFFFFF', letterSpacing: '1px' }}>
-                    COFFEE10
+                    EMBER10
                   </span>
                   <button
                     onClick={handleCopyCode}
@@ -225,7 +224,7 @@ export default function ExitIntentPopup() {
                 textDecoration: 'underline'
               }}
             >
-              No thanks, I'll pay full price
+              No thanks, I'll browse the template
             </button>
           </motion.div>
         </motion.div>

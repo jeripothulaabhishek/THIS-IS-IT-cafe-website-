@@ -1,13 +1,5 @@
 import { Flame, Star } from 'lucide-react';
-
-const TRENDING_ITEMS = [
-  { name: 'Korean Fried Chicken', price: '₹480', tag: 'Spicy Glazed', rating: '4.9', category: 'Korean Kitchen' },
-  { name: 'Alfredo Chicken Pasta', price: '₹520', tag: 'Creamy Parmesan', rating: '4.8', category: 'Italian Favorites' },
-  { name: 'Butter Chicken Pizza', price: '₹580', tag: 'Stone Baked Fusion', rating: '4.7', category: 'Pizza Selection' },
-  { name: 'Cappuccino Latte', price: '₹280', tag: 'Double Shot Arabica', rating: '4.9', category: 'Specialty Coffee' },
-  { name: 'Spicy Korean Ramen', price: '₹460', tag: 'Hot Bone Broth', rating: '4.8', category: 'Korean Kitchen' },
-  { name: 'Cinnamon French Toast', price: '₹480', tag: 'Brioche Custard', rating: '4.9', category: 'Brunch Club' }
-];
+import { TRENDING_ITEMS } from '../data/menu';
 
 export default function TrendingMenu() {
   // Duplicate array to ensure seamless looping marquee
@@ -43,7 +35,7 @@ export default function TrendingMenu() {
                 border: '1px solid rgba(0, 0, 0, 0.04)',
                 boxShadow: '0 10px 30px rgba(0, 0, 0, 0.02)',
                 borderRadius: '12px',
-                whiteSpace: 'normal', // allow wrapping inside cards
+                whiteSpace: 'normal',
                 verticalAlign: 'top'
               }}
             >

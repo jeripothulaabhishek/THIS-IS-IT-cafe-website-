@@ -2,14 +2,15 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { supabase } from '../utils/supabaseClient';
-import { Calendar, User, Phone, CheckCircle, ArrowRight, ArrowLeft, MessageCircle } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
+import { User, Phone, Mail, CheckCircle, ArrowRight, ArrowLeft, MessageCircle } from 'lucide-react';
 
 const OCCASIONS = [
   { value: 'Coffee Date', emoji: '☕', desc: 'Cozy two-person table' },
-  { value: 'Birthday', emoji: '🎂', desc: 'Fairy lights & group tables' },
+  { value: 'Birthday', emoji: '🎂', desc: 'Courtyard garden & group tables' },
   { value: 'Meetup', emoji: '👥', desc: 'Spacious central table' },
   { value: 'Work Session', emoji: '💻', desc: 'Near power outlets & WiFi' },
-  { value: 'Brunch', emoji: '🥞', desc: 'Sunny garden seating' }
+  { value: 'Brunch', emoji: '🥞', desc: 'Sunny courtyard seating' }
 ];
 
 export default function ReservationExperience() {
@@ -19,24 +20,25 @@ export default function ReservationExperience() {
   const [time, setTime] = useState('18:00');
   const [guests, setGuests] = useState(2);
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [specialRequest, setSpecialRequest] = useState('');
   
   const [showSuccess, setShowSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Monitor external event triggers (e.g. from the Events component)
+  // Monitor external event triggers
   useEffect(() => {
     const handleExternalOccasion = () => {
-      const stored = localStorage.getItem('this_is_it_selected_occasion');
+      const stored = localStorage.getItem('ember_oak_selected_occasion');
       if (stored) {
         setOccasion(stored);
-        setStep(2); // automatically proceed to step 2
-        localStorage.removeItem('this_is_it_selected_occasion');
+        setStep(2);
+        localStorage.removeItem('ember_oak_selected_occasion');
       }
     };
-    window.addEventListener('this_is_it_occasion_changed', handleExternalOccasion);
-    return () => window.removeEventListener('this_is_it_occasion_changed', handleExternalOccasion);
+    window.addEventListener('ember_oak_occasion_changed', handleExternalOccasion);
+    return () => window.removeEventListener('ember_oak_occasion_changed', handleExternalOccasion);
   }, []);
 
   const handleNext = () => {
@@ -56,6 +58,7 @@ export default function ReservationExperience() {
     setLoading(true);
     const reservationData = {
       name,
+      email,
       phone,
       guests: parseInt(guests),
       date,
@@ -95,7 +98,6 @@ export default function ReservationExperience() {
   };
 
   const handleWhatsAppRedirect = async () => {
-    // Track click event before leaving
     try {
       await supabase.from('analytics').insert({
         event_type: 'whatsapp_click',
@@ -105,9 +107,9 @@ export default function ReservationExperience() {
       console.error(e);
     }
 
-    const messageText = `Hi This Is It Cafe! I would like to confirm my booking under the name "${name}".\n\nDetails:\n📅 Date: ${date}\n⏰ Time: ${time}\n👥 Guests: ${guests} people\n🎉 Occasion: ${occasion}\n✏️ Note: ${specialRequest || 'None'}`;
+    const messageText = `Hi ${SITE_CONFIG.name}! I would like to inquire about my demo booking under the name "${name}".\n\nDetails:\n📅 Date: ${date}\n⏰ Time: ${time}\n👥 Guests: ${guests} people\n🎉 Occasion: ${occasion}\n✏️ Note: ${specialRequest || 'None'}`;
     const encodedText = encodeURIComponent(messageText);
-    window.open(`https://wa.me/917450009494?text=${encodedText}`, '_blank');
+    window.open(`https://wa.me/${SITE_CONFIG.contact.whatsappPhone}?text=${encodedText}`, '_blank');
   };
 
   const handleReset = () => {
@@ -117,6 +119,7 @@ export default function ReservationExperience() {
     setTime('18:00');
     setGuests(2);
     setName('');
+    setEmail('');
     setPhone('');
     setSpecialRequest('');
     setShowSuccess(false);
@@ -248,7 +251,7 @@ export default function ReservationExperience() {
                 transition={{ duration: 0.3 }}
               >
                 <h3 style={{ fontFamily: 'var(--font-menu)', fontSize: '1rem', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '1px', color: '#FFFFFF', marginBottom: '1.5rem' }}>
-                  Select Date & Guests
+                  Select Date &amp; Guests
                 </h3>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -281,7 +284,7 @@ export default function ReservationExperience() {
                       onChange={(e) => setTime(e.target.value)}
                       style={{
                         padding: '1rem',
-                        backgroundColor: '#1F1F1F', // avoid default browser select styling issue
+                        backgroundColor: '#1F1F1F',
                         border: '1px solid rgba(255,255,255,0.08)',
                         borderRadius: '8px',
                         color: '#FFFFFF',
@@ -289,7 +292,7 @@ export default function ReservationExperience() {
                         fontSize: '1rem'
                       }}
                     >
-                      {['11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00'].map(t => (
+                      {['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00'].map(t => (
                         <option key={t} value={t}>{t} Hrs</option>
                       ))}
                     </select>
@@ -361,7 +364,7 @@ export default function ReservationExperience() {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Aarav Sharma"
+                        placeholder="Aarav Mehta"
                         style={{
                           width: '100%',
                           padding: '1rem 1rem 1rem 2.8rem',
@@ -377,6 +380,30 @@ export default function ReservationExperience() {
                     </div>
                   </div>
 
+                  {/* Email */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <label style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Email Address</label>
+                    <div style={{ position: 'relative' }}>
+                      <Mail size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.3)' }} />
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="aarav@example.com"
+                        style={{
+                          width: '100%',
+                          padding: '1rem 1rem 1rem 2.8rem',
+                          backgroundColor: 'rgba(255,255,255,0.02)',
+                          border: '1px solid rgba(255,255,255,0.08)',
+                          borderRadius: '8px',
+                          color: '#FFFFFF',
+                          outline: 'none',
+                          fontSize: '1rem'
+                        }}
+                      />
+                    </div>
+                  </div>
+
                   {/* Phone */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     <label style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Phone Number</label>
@@ -386,7 +413,7 @@ export default function ReservationExperience() {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 90000 12345"
                         style={{
                           width: '100%',
                           padding: '1rem 1rem 1rem 2.8rem',
@@ -408,7 +435,7 @@ export default function ReservationExperience() {
                     <textarea
                       value={specialRequest}
                       onChange={(e) => setSpecialRequest(e.target.value)}
-                      placeholder="e.g. need garden seating near power plugs, birthday decoration..."
+                      placeholder="e.g. need garden patio table near power sockets..."
                       rows={3}
                       style={{
                         padding: '1rem',
@@ -433,7 +460,7 @@ export default function ReservationExperience() {
                       className="magnetic-btn btn-primary"
                       style={{ padding: '0.8rem 2rem', fontSize: '0.8rem', opacity: (name && phone) ? 1 : 0.5 }}
                     >
-                      {loading ? 'Confirming...' : 'Request Reservation'}
+                      {loading ? 'Submitting...' : 'Request Reservation'}
                     </button>
                   </div>
                 </form>
@@ -483,12 +510,12 @@ export default function ReservationExperience() {
             >
               <CheckCircle size={60} style={{ color: 'var(--accent)', marginBottom: '1.5rem' }} />
               
-              <h3 style={{ fontFamily: 'var(--font-headings)', fontSize: '2rem', color: '#FFFFFF', marginBottom: '1rem' }}>
-                Booking Saved!
+              <h3 style={{ fontFamily: 'var(--font-headings)', fontSize: '1.8rem', color: '#FFFFFF', marginBottom: '1rem' }}>
+                Thanks! Your reservation request has been received. This is a demo booking form.
               </h3>
               
-              <p style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.7)', lineHeight: '1.6', marginBottom: '2rem' }}>
-                Your request has been successfully recorded. Connect directly via WhatsApp to secure your table and complete the confirmation.
+              <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+                Thank you for testing the Ember &amp; Oak Café template reservation module.
               </p>
 
               <div
@@ -498,13 +525,14 @@ export default function ReservationExperience() {
                   padding: '1.2rem',
                   borderRadius: '8px',
                   textAlign: 'left',
-                  marginBottom: '2.5rem',
+                  marginBottom: '2rem',
                   fontSize: '0.88rem',
                   lineHeight: '1.6'
                 }}
               >
-                <strong>Reservation Summary:</strong><br />
+                <strong>Demo Reservation Summary:</strong><br />
                 👤 Name: {name}<br />
+                📧 Email: {email || 'N/A'}<br />
                 📅 Date: {date}<br />
                 ⏰ Time: {time} Hrs<br />
                 👥 Guests: {guests} {guests === 1 ? 'Person' : 'People'}<br />
@@ -523,14 +551,14 @@ export default function ReservationExperience() {
                     gap: '0.5rem'
                   }}
                 >
-                  <MessageCircle size={18} /> Confirm on WhatsApp
+                  <MessageCircle size={18} /> Test Demo WhatsApp Link
                 </button>
                 <button
                   onClick={handleReset}
                   className="magnetic-btn btn-secondary"
                   style={{ width: '100%' }}
                 >
-                  Close & Done
+                  Close &amp; Reset Demo
                 </button>
               </div>
             </motion.div>

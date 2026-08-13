@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 const LOADING_STEPS = [
   'Sourcing Specialty Beans...',
   'Perfecting the Roast...',
-  'Whipping Korean Fried Chicken...',
-  'Brewing the Vibe...',
-  'THIS IS IT.'
+  'Preparing Seasonal Plates...',
+  'Brewing Warm Hospitality...',
+  'EMBER & OAK'
 ];
 
 export default function Loader({ onComplete }) {
@@ -17,12 +17,12 @@ export default function Loader({ onComplete }) {
     if (stepIndex < LOADING_STEPS.length - 1) {
       const timer = setTimeout(() => {
         setStepIndex(prev => prev + 1);
-      }, 900); // speed of text transition
+      }, 900);
       return () => clearTimeout(timer);
     } else {
       const timer = setTimeout(() => {
         setIsVisible(false);
-        setTimeout(onComplete, 500); // delay complete trigger for smooth fade-out
+        setTimeout(onComplete, 500);
       }, 1200);
       return () => clearTimeout(timer);
     }
@@ -50,7 +50,7 @@ export default function Loader({ onComplete }) {
             overflow: 'hidden'
           }}
         >
-          {/* Subtle background industrial gear spin */}
+          {/* Subtle background gear spin */}
           <div
             style={{
               position: 'absolute',
@@ -63,7 +63,7 @@ export default function Loader({ onComplete }) {
             }}
           />
           
-          {/* Coffee steam rings */}
+          {/* Steam rings */}
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.3, 0.1] }}
             transition={{ repeat: Infinity, duration: 4 }}

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { Menu, X, Coffee } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 
 const NAV_ITEMS = [
   { label: 'Coffee Culture', id: 'coffee-culture' },
-  { label: 'Korean Kitchen', id: 'korean-kitchen' },
+  { label: 'Artisanal Kitchen', id: 'artisanal-kitchen' },
   { label: 'Brunch Club', id: 'brunch-club' },
   { label: 'Work & Chill', id: 'work-chill' },
   { label: 'Gatherings', id: 'gatherings' },
@@ -77,14 +78,14 @@ export default function Navbar() {
           gap: '0.5rem',
           cursor: 'pointer',
           fontFamily: "'Playfair Display', serif",
-          fontSize: '1.5rem',
+          fontSize: '1.4rem',
           fontWeight: '700',
           letterSpacing: '1px',
           color: '#FFFFFF'
         }}
       >
         <Coffee size={24} style={{ color: 'var(--accent)' }} />
-        <span>THIS IS IT</span>
+        <span>{SITE_CONFIG.shortName}</span>
       </div>
 
       {/* Desktop Navigation Links */}
@@ -179,7 +180,7 @@ export default function Navbar() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '2.5rem',
+            gap: '2rem',
             zIndex: 999,
           }}
         >
@@ -192,7 +193,7 @@ export default function Navbar() {
                 border: 'none',
                 color: '#FFFFFF',
                 fontFamily: 'var(--font-menu)',
-                fontSize: '1.2rem',
+                fontSize: '1.1rem',
                 fontWeight: '600',
                 textTransform: 'uppercase',
                 letterSpacing: '2px',
@@ -208,7 +209,7 @@ export default function Navbar() {
             style={{
               color: 'rgba(255,255,255,0.6)',
               fontFamily: 'var(--font-menu)',
-              fontSize: '1.2rem',
+              fontSize: '1.1rem',
               fontWeight: '600',
               textTransform: 'uppercase',
               letterSpacing: '2px',
@@ -221,8 +222,8 @@ export default function Navbar() {
             onClick={() => handleNavClick('reservation')}
             className="magnetic-btn btn-primary"
             style={{
-              padding: '1rem 2rem',
-              fontSize: '0.9rem'
+              padding: '0.8rem 1.8rem',
+              fontSize: '0.85rem'
             }}
           >
             Reserve Table

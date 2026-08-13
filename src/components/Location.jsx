@@ -1,4 +1,5 @@
-import { MapPin, Phone, Clock } from 'lucide-react';
+import { MapPin, Phone, Clock, Mail } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 
 export default function Location() {
   return (
@@ -22,10 +23,10 @@ export default function Location() {
                     Address
                   </h4>
                   <p style={{ fontSize: '0.95rem', color: 'rgba(0,0,0,0.65)', lineHeight: '1.6' }}>
-                    This Is It Cafe<br />
-                    Plot No 185, Survey No 218/1/2<br />
-                    5th Avenue, Vayupuri, Sainikpuri<br />
-                    Secunderabad, Telangana 500094
+                    <strong>{SITE_CONFIG.name}</strong><br />
+                    {SITE_CONFIG.contact.address.street}<br />
+                    {SITE_CONFIG.contact.address.area}, {SITE_CONFIG.contact.address.city}<br />
+                    {SITE_CONFIG.contact.address.state} {SITE_CONFIG.contact.address.pincode}, {SITE_CONFIG.contact.address.country}
                   </p>
                 </div>
               </div>
@@ -38,7 +39,24 @@ export default function Location() {
                     Call Us
                   </h4>
                   <p style={{ fontSize: '0.95rem', color: 'rgba(0,0,0,0.65)', lineHeight: '1.6' }}>
-                    +91 74500 09494
+                    <a href={`tel:${SITE_CONFIG.contact.phone}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {SITE_CONFIG.contact.phone}
+                    </a>
+                  </p>
+                </div>
+              </div>
+
+              {/* Email */}
+              <div style={{ display: 'flex', gap: '1rem' }}>
+                <Mail size={28} style={{ color: 'var(--highlight)', flexShrink: 0 }} />
+                <div>
+                  <h4 style={{ fontFamily: 'var(--font-menu)', fontSize: '1.05rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.4rem' }}>
+                    Email
+                  </h4>
+                  <p style={{ fontSize: '0.95rem', color: 'rgba(0,0,0,0.65)', lineHeight: '1.6' }}>
+                    <a href={`mailto:${SITE_CONFIG.contact.email}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {SITE_CONFIG.contact.email}
+                    </a>
                   </p>
                 </div>
               </div>
@@ -51,7 +69,8 @@ export default function Location() {
                     Hours
                   </h4>
                   <p style={{ fontSize: '0.95rem', color: 'rgba(0,0,0,0.65)', lineHeight: '1.6' }}>
-                    Open Daily: 11:00 AM – 11:30 PM
+                    {SITE_CONFIG.hours.weekday}<br />
+                    {SITE_CONFIG.hours.weekend}
                   </p>
                 </div>
               </div>
@@ -70,8 +89,8 @@ export default function Location() {
             className="map-container"
           >
             <iframe
-              title="This Is It Cafe Location Map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.353381640194!2d78.5446059!3d17.4906024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m3!1d15221.413526560783!2d78.5446059!3d17.4906024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9b4d3fa54e5b%3A0xeab5e85c2c774640!2sThis%20Is%20It%20Cafe!5e0!3m2!1sen!2sin!4v1719245000000!5m2!1sen!2sin"
+              title="Ember &amp; Oak Café Location Map"
+              src="https://maps.google.com/maps?q=Banjara%20Hills,%20Hyderabad&t=&z=14&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

@@ -1,40 +1,18 @@
 import { motion } from 'framer-motion';
 import { Calendar, Heart, Award, Sparkles, Users } from 'lucide-react';
+import { EVENTS_DATA } from '../data/events';
 
-const EVENTS = [
-  {
-    title: 'Birthdays & Celebrations',
-    icon: <Sparkles size={28} style={{ color: 'var(--highlight)' }} />,
-    desc: 'Celebrate your special milestones in our cozy outdoor garden under hanging bistro lights. Tailored buffet packages available.',
-    occasion: 'Birthday'
-  },
-  {
-    title: 'Date Nights',
-    icon: <Heart size={28} style={{ color: 'var(--highlight)' }} />,
-    desc: 'Experience a quiet, romantic evening with candle-lit garden tables, custom food menus, and soft ambient lo-fi music.',
-    occasion: 'Coffee Date'
-  },
-  {
-    title: 'Team Meetups & Events',
-    icon: <Users size={28} style={{ color: 'var(--highlight)' }} />,
-    desc: 'Equipped with gigabit fiber internet, multiple power outlets, and wide modular tables, perfect for team co-working or meetings.',
-    occasion: 'Meetup'
-  },
-  {
-    title: 'Creative Workshops',
-    icon: <Award size={28} style={{ color: 'var(--highlight)' }} />,
-    desc: 'Host art sessions, book clubs, panel reviews, or project sessions in our spacious, sun-lit industrial glass lounge.',
-    occasion: 'Work Session'
-  }
-];
+const ICON_MAP = {
+  e1: <Sparkles size={28} style={{ color: 'var(--highlight)' }} />,
+  e2: <Award size={28} style={{ color: 'var(--highlight)' }} />,
+  e3: <Heart size={28} style={{ color: 'var(--highlight)' }} />,
+  e4: <Users size={28} style={{ color: 'var(--highlight)' }} />
+};
 
 export default function EventsGatherings() {
   const handleInquire = (occasion) => {
-    // Set active occasion in state or local storage then scroll
-    localStorage.setItem('this_is_it_selected_occasion', occasion);
-    
-    // Trigger custom event so the Reservation component updates instantly
-    window.dispatchEvent(new Event('this_is_it_occasion_changed'));
+    localStorage.setItem('ember_oak_selected_occasion', occasion);
+    window.dispatchEvent(new Event('ember_oak_occasion_changed'));
 
     const element = document.getElementById('reservation');
     if (element) {
@@ -50,7 +28,7 @@ export default function EventsGatherings() {
         <div className="section-title-container">
           <span className="section-subtitle" style={{ color: 'var(--highlight)' }}>Host Your Gatherings</span>
           <h2 className="section-title" style={{ color: 'var(--text-dark)' }}>
-            Events <span>& Private Bookings</span>
+            Events <span>&amp; Private Bookings</span>
           </h2>
         </div>
 
@@ -64,9 +42,9 @@ export default function EventsGatherings() {
           }}
           className="gatherings-grid"
         >
-          {EVENTS.map((event, index) => (
+          {EVENTS_DATA.map((event, index) => (
             <motion.div
-              key={event.title}
+              key={event.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -85,10 +63,18 @@ export default function EventsGatherings() {
               className="event-card"
             >
               <div>
-                <div style={{ marginBottom: '1.5rem' }}>{event.icon}</div>
-                <h4 style={{ fontFamily: 'var(--font-headings)', fontSize: '1.4rem', color: 'var(--text-dark)', fontWeight: '600', marginBottom: '0.8rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
+                  <div>{ICON_MAP[event.id] || <Sparkles size={28} style={{ color: 'var(--highlight)' }} />}</div>
+                  <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-menu)', backgroundColor: 'var(--bg-light)', color: 'var(--highlight)', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase', fontWeight: '600' }}>
+                    {event.badge}
+                  </span>
+                </div>
+                <h4 style={{ fontFamily: 'var(--font-headings)', fontSize: '1.4rem', color: 'var(--text-dark)', fontWeight: '600', marginBottom: '0.4rem' }}>
                   {event.title}
                 </h4>
+                <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-menu)', color: 'var(--highlight)', fontWeight: '600', display: 'block', marginBottom: '0.8rem' }}>
+                  {event.schedule}
+                </span>
                 <p style={{ fontSize: '0.88rem', color: 'rgba(0,0,0,0.6)', lineHeight: '1.6', marginBottom: '1.5rem' }}>
                   {event.desc}
                 </p>
@@ -117,7 +103,7 @@ export default function EventsGatherings() {
                 className="event-btn"
               >
                 <Calendar size={14} />
-                Inquire Now
+                Reserve Event Spot
               </button>
             </motion.div>
           ))}

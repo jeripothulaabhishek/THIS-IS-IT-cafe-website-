@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '../utils/supabaseClient';
-import { Calendar, Mail, MessageSquare, Eye, Lock, LogOut, CheckCircle2, Trash2 } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
+import { Calendar, Mail, MessageSquare, Eye, Lock, LogOut, Trash2 } from 'lucide-react';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ export default function AdminDashboard() {
 
   // Check existing session authentication
   useEffect(() => {
-    const authState = sessionStorage.getItem('this_is_it_admin_auth');
+    const authState = sessionStorage.getItem('ember_oak_admin_auth');
     if (authState === 'true') {
       setIsAuthenticated(true);
     }
@@ -55,9 +56,9 @@ export default function AdminDashboard() {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (password === 'thisisitpassword') {
+    if (password === SITE_CONFIG.admin.password) {
       setIsAuthenticated(true);
-      sessionStorage.setItem('this_is_it_admin_auth', 'true');
+      sessionStorage.setItem('ember_oak_admin_auth', 'true');
       setLoginError('');
     } else {
       setLoginError('Invalid Administrator Password');
@@ -66,7 +67,7 @@ export default function AdminDashboard() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    sessionStorage.removeItem('this_is_it_admin_auth');
+    sessionStorage.removeItem('ember_oak_admin_auth');
   };
 
   const handleDeleteReservation = async (id) => {
@@ -81,7 +82,6 @@ export default function AdminDashboard() {
 
   // Metric aggregates
   const totalVisits = analytics.filter(a => a.event_type === 'page_view' || !a.event_type).length;
-  const totalReservationSubmits = analytics.filter(a => a.event_type === 'reservation_submit').length;
   const whatsappClicks = analytics.filter(a => a.event_type === 'whatsapp_click').length;
 
   // Custom Chart Data: Group bookings by occasion
@@ -106,7 +106,7 @@ export default function AdminDashboard() {
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <Lock size={44} style={{ color: 'var(--accent)', marginBottom: '1rem' }} />
             <h2 style={{ fontFamily: 'var(--font-headings)', fontSize: '2rem' }}>Admin Gateway</h2>
-            <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.4)', marginTop: '0.5rem' }}>This Is It Cafe • Portal Access</p>
+            <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.4)', marginTop: '0.5rem' }}>{SITE_CONFIG.name} • Demo Portal</p>
           </div>
 
           <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
@@ -130,6 +130,9 @@ export default function AdminDashboard() {
                 }}
                 required
               />
+              <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', textAlign: 'center' }}>
+                Demo Password: <code>emberoakadmin</code>
+              </span>
             </div>
 
             {loginError && (
@@ -159,8 +162,8 @@ export default function AdminDashboard() {
       {/* Header bar */}
       <div style={{ maxWidth: '1200px', margin: '0 auto 3rem auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h2 style={{ fontFamily: 'var(--font-headings)', fontSize: '2.5rem' }}>Operational Dashboard</h2>
-          <span style={{ fontSize: '0.85rem', color: 'var(--accent)' }}>Live visitor leads, metrics, and customer reservations</span>
+          <h2 style={{ fontFamily: 'var(--font-headings)', fontSize: '2.5rem' }}>{SITE_CONFIG.name} Dashboard</h2>
+          <span style={{ fontSize: '0.85rem', color: 'var(--accent)' }}>Live demo leads, metrics, and customer reservations</span>
         </div>
         <div style={{ display: 'flex', gap: '1rem' }}>
           <button onClick={fetchDashboardData} className="magnetic-btn btn-secondary" style={{ padding: '0.6rem 1.2rem', fontSize: '0.8rem' }}>
@@ -233,7 +236,7 @@ export default function AdminDashboard() {
 
               {chartKeys.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                  {chartKeys.map((key, i) => {
+                  {chartKeys.map((key) => {
                     const count = occasionsCount[key];
                     const percent = (count / maxVal) * 100;
                     return (
@@ -283,7 +286,7 @@ export default function AdminDashboard() {
                     <th style={{ padding: '1rem 0.5rem' }}>Customer</th>
                     <th style={{ padding: '1rem 0.5rem' }}>Phone</th>
                     <th style={{ padding: '1rem 0.5rem' }}>Occasion</th>
-                    <th style={{ padding: '1rem 0.5rem' }}>Date & Time</th>
+                    <th style={{ padding: '1rem 0.5rem' }}>Date &amp; Time</th>
                     <th style={{ padding: '1rem 0.5rem' }}>Guests</th>
                     <th style={{ padding: '1rem 0.5rem' }}>Special Request</th>
                     <th style={{ padding: '1rem 0.5rem', textAlign: 'right' }}>Actions</th>

@@ -1,22 +1,7 @@
 import { motion } from 'framer-motion';
+import { MENU_DATA } from '../data/menu';
 
-const BRUNCH_ITEMS = [
-  {
-    name: 'Turkish Eggs (Cilbir)',
-    desc: 'Garlic-infused warm Greek yogurt topped with two perfectly poached eggs, a generous pool of hot spiced chili butter, fresh aromatic dill sprigs, and toasted artisanal sourdough slices.',
-    price: '₹550'
-  },
-  {
-    name: 'Cinnamon French Toast',
-    desc: 'Thick-cut artisanal brioche bread soaked in rich egg-cinnamon custard, pan-caramelized and served with organic maple syrup, fresh farm berries, and house-made vanilla bean whip.',
-    price: '₹480'
-  },
-  {
-    name: 'Classic Waffles',
-    desc: 'Golden, crispy Belgian waffles dusted with powdered sugar, topped with fresh sliced banana, organic strawberries, warm milk chocolate drizzle, and salted whipped butter.',
-    price: '₹420'
-  }
-];
+const BRUNCH_ITEMS = MENU_DATA.Breakfast;
 
 export default function BrunchClub() {
   return (
@@ -46,15 +31,15 @@ export default function BrunchClub() {
               </h3>
               <div style={{ width: '60px', height: '1px', backgroundColor: 'var(--highlight)', margin: '1rem 0' }} />
               <p style={{ color: 'rgba(0,0,0,0.65)', fontSize: '1.05rem', lineHeight: '1.7' }}>
-                Brunch isn't just a meal; it's a slow transition from sleep to celebration. We serve up our brunch plates daily till 4 PM, pairing them with fresh pour-overs or iced lattes.
+                Brunch isn't just a meal; it's a slow transition from sleep to celebration. We serve up our signature breakfast and brunch plates daily till 4 PM, pairing them with fresh pour-overs or iced lattes.
               </p>
             </motion.div>
 
-            {/* Premium Textual Showcase (Not standard menu cards) */}
+            {/* Premium Textual Showcase */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
               {BRUNCH_ITEMS.map((item, index) => (
                 <motion.div
-                  key={item.name}
+                  key={item.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -77,7 +62,7 @@ export default function BrunchClub() {
             </div>
           </div>
 
-          {/* Right Column: Giant Magazine Cover Style Frame */}
+          {/* Right Column: Magazine Cover Style Frame */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -97,7 +82,7 @@ export default function BrunchClub() {
             <div style={{ width: '100%', height: '600px', overflow: 'hidden', position: 'relative' }}>
               <img
                 src="/brunch-main.png"
-                alt="Turkish Eggs Platter Cilbir"
+                alt="Avocado Sourdough Toast and Pancakes Brunch at Ember & Oak Cafe"
                 style={{
                   width: '100%',
                   height: '100%',
@@ -139,7 +124,7 @@ export default function BrunchClub() {
                   Now Serving Daily
                 </span>
                 <h4 style={{ fontFamily: 'var(--font-headings)', fontSize: '1.8rem', fontWeight: '400', marginTop: '0.4rem' }}>
-                  The Authentic Turkish Cilbir
+                  Avocado Sourdough &amp; Buttermilk Pancakes
                 </h4>
               </div>
             </div>

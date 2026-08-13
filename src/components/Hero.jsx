@@ -1,10 +1,11 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { SITE_CONFIG } from '../config/site';
 
 const HERO_SLIDES = [
-  { image: '/coffee-hero.png', alt: 'Specialty Coffee Pouring' },
-  { image: '/korean-hero.png', alt: 'Spicy Korean Glazed Chicken' },
-  { image: '/garden-hero.png', alt: 'Cozy Sainikpuri Garden Seating' }
+  { image: '/coffee-hero.png', alt: 'Specialty Coffee Pouring at Ember & Oak' },
+  { image: '/dining-hero.png', alt: 'Artisanal Truffle Pasta at Ember & Oak' },
+  { image: '/garden-hero.png', alt: 'Cozy Courtyard Patio at Ember & Oak' }
 ];
 
 export default function Hero() {
@@ -140,7 +141,7 @@ export default function Hero() {
       />
 
       {/* Hero Content */}
-      <div style={{ zIndex: 3, maxWidth: '800px', padding: '0 20px' }}>
+      <div style={{ zIndex: 3, maxWidth: '850px', padding: '0 20px' }}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -152,13 +153,13 @@ export default function Hero() {
               color: 'var(--accent)',
               textTransform: 'uppercase',
               letterSpacing: '5px',
-              fontSize: '0.9rem',
+              fontSize: '0.85rem',
               fontWeight: '600',
               marginBottom: '1.5rem',
               display: 'block'
             }}
           >
-            HYDERABAD'S FAVORITE KOREAN CAFÉ & COFFEE HOUSE
+            SPECIALTY COFFEE & MODERN CAFÉ DINING
           </span>
         </motion.div>
 
@@ -168,7 +169,7 @@ export default function Hero() {
           transition={{ delay: 0.3, duration: 1 }}
           style={{
             fontFamily: 'var(--font-headings)',
-            fontSize: 'clamp(3.5rem, 8vw, 6.5rem)',
+            fontSize: 'clamp(3.2rem, 7.5vw, 6rem)',
             color: '#FFFFFF',
             lineHeight: '1.1',
             fontWeight: '700',
@@ -176,12 +177,12 @@ export default function Hero() {
             marginBottom: '1rem'
           }}
         >
-          THIS IS IT
+          {SITE_CONFIG.name}
         </motion.h1>
 
         {/* Text Reveal Sequence */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', marginBottom: '2.5rem' }}>
-          {['Coffee.', 'Conversations.', 'Culture.'].map((word, index) => (
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
+          {['Crafted Slowly.', 'Served Warmly.'].map((phrase, index) => (
             <motion.span
               key={index}
               initial={{ opacity: 0, y: 20 }}
@@ -191,11 +192,11 @@ export default function Hero() {
                 fontFamily: 'var(--font-headings)',
                 fontStyle: 'italic',
                 fontSize: 'clamp(1.2rem, 3vw, 2.2rem)',
-                color: index === 0 ? 'var(--accent)' : index === 1 ? '#FFFFFF' : 'var(--accent)',
+                color: index === 0 ? 'var(--accent)' : '#FFFFFF',
                 fontWeight: '400'
               }}
             >
-              {word}
+              {phrase}
             </motion.span>
           ))}
         </div>
@@ -205,7 +206,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 0.6 }}
-          style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center' }}
+          style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}
         >
           <button
             onClick={() => handleScrollTo('reservation')}

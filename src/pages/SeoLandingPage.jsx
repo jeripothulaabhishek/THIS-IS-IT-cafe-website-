@@ -2,82 +2,83 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { SITE_CONFIG } from '../config/site';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 const SEO_CONTENT = {
-  '/best-korean-food-hyderabad': {
-    title: 'Best Korean Food in Hyderabad | Authentic Flavors',
-    h1: 'Authentic Korean Kitchen in Secunderabad',
-    subtitle: 'From shatteringly crisp Gochujang fried chicken to rich bone-broth spicy ramen, experience authentic Korean bites.',
-    image: '/korean-hero.png',
+  '/gourmet-dining-hyderabad': {
+    title: 'Gourmet Dining in Hyderabad | Ember & Oak Café',
+    h1: 'Artisanal Kitchen & Modern Dining in Banjara Hills',
+    subtitle: 'From creamy black truffle fettuccine to crisp smoked chicken sandwiches, experience fresh seasonal plates in a warm atmosphere.',
+    image: '/dining-hero.png',
     points: [
-      'Double-fried crispy wings with genuine imported Korean glazes',
-      'Spicy Shin Ramen bowls loaded with Kimchi, egg, and fresh scallions',
-      'Freshly steamed Mandu dumplings with sesame soy dipping sauces',
-      'A cozy indoor and outdoor setting perfect for evening food adventures'
+      'Handcrafted fettuccine tossed in rich black truffle oil & aged parmesan',
+      'Smoky chicken sandwiches with paprika aioli on toasted brioche',
+      'Mediterranean grain bowls loaded with farro, olives & tahini drizzle',
+      'A cozy indoor and outdoor courtyard setting in Banjara Hills'
     ],
-    ctaText: 'Explore Korean Specials'
+    ctaText: 'Explore Dining Specials'
   },
   '/best-brunch-cafe-hyderabad': {
-    title: 'Best Brunch Cafe in Hyderabad | Gourmet Weekend Breakfast',
-    h1: 'The Ultimate Brunch Club Experience',
-    subtitle: 'Savor gourmet Turkish Eggs, pan-caramelized French Toast, and light Belgian waffles crafted daily till 4 PM.',
+    title: 'Best Brunch Cafe in Hyderabad | Ember & Oak Café',
+    h1: 'The Ultimate Weekend Brunch Experience',
+    subtitle: 'Savor avocado sourdough toast, fresh berry pancakes, and herb cheese omelettes crafted daily till 4 PM.',
     image: '/brunch-main.png',
     points: [
-      'Gourmet Turkish Cilbir eggs served with artisanal garlic yogurt',
-      'Thick-cut Brioche French Toast soaked in rich cinnamon custard',
+      'Freshly smashed Hass avocado sourdough toast with poached eggs',
+      'Fluffy triple-stacked buttermilk pancakes with maple syrup',
       'A wide selection of single-origin pour-overs and iced lattes',
-      'Comfortable seating under the garden trees for slow morning chats'
+      'Comfortable seating under the courtyard greenery for slow morning chats'
     ],
     ctaText: 'View Brunch Menu'
   },
-  '/coffee-shop-sainikpuri': {
-    title: 'Specialty Coffee Shop in Sainikpuri | Micro-Batch Roasters',
+  '/specialty-coffee-hyderabad': {
+    title: 'Specialty Coffee Shop in Hyderabad | Ember & Oak Café',
     h1: 'Ethically Sourced. Expertly Roasted.',
     subtitle: 'Taste the difference of 100% Arabica beans sourced from single-origin estates, roasted in-house in small batches.',
     image: '/coffee-hero.png',
     points: [
-      'Surgical 9bar espresso extractions for smooth lattes & cappuccinos',
+      'Precision 9bar espresso extractions for smooth lattes & cappuccinos',
       '18-hour cold steeped single-origin Ethiopian cold brews',
-      'Manual V60 and AeroPress brewing bars led by passionate baristas',
-      'Takeaway beans freshly ground to order for your home setup'
+      'Manual pour-over brewing bars led by passionate baristas',
+      'Whole bean roasts available for your home setup'
     ],
     ctaText: 'Reserve Brewing Experience'
   },
   '/date-cafe-hyderabad': {
-    title: 'Romantic Date Cafe in Hyderabad | Beautiful Outdoor Ambiance',
+    title: 'Romantic Date Cafe in Hyderabad | Ember & Oak Café',
     h1: 'Perfect Ambiance For Cozy Date Nights',
-    subtitle: 'Sneak away to Sainikpuri’s most peaceful garden café, complete with fairy lights, soft lo-fi beats, and warm lighting.',
+    subtitle: 'Sneak away to Banjara Hills’ peaceful garden patio café, complete with warm lighting, lo-fi beats, and comfortable seating.',
     image: '/garden-hero.png',
     points: [
-      'Candle-lit garden patio tables separated by lush greenery',
-      'Shared artisanal pizzas, pasta boards, and dessert platters',
-      'Warm Spanish Iced Lattes and sweet Matcha Tiramisu specials',
-      'An intimate, peaceful setting away from the city noise'
+      'Candle-lit garden patio tables surrounded by lush greenery',
+      'Shared artisanal pasta, fresh panini boards, and dessert platters',
+      'Ember Signature Smoked Lattes and Basque Cheesecake specials',
+      'An intimate, peaceful setting in the heart of Banjara Hills'
     ],
     ctaText: 'Reserve Cozy Table'
   },
   '/cafe-for-meetups-hyderabad': {
-    title: 'Best Cafe for Meetups in Hyderabad | Group Bookings',
+    title: 'Best Cafe for Meetups in Hyderabad | Ember & Oak Café',
     h1: 'Host Your Next Gathering or Meetup',
-    subtitle: 'Spacious layouts, modular seating arrangements, and customized buffet menus make us the perfect host for celebrations.',
+    subtitle: 'Spacious layouts, modular seating arrangements, and customized group packages make us the perfect host for celebrations.',
     image: '/garden-hero.png',
     points: [
-      'Dedicated group booking zones in our indoor and outdoor patio',
+      'Dedicated group booking zones in our indoor lounge and outdoor patio',
       'Custom catering setups for birthdays, anniversaries, or reunions',
-      'Microphone and display support available for workshops & discussions',
-      'Friendly staff catering to large parties with seamless service'
+      'High-speed WiFi and power access for workshops & discussions',
+      'Attentive staff catering to large parties with seamless service'
     ],
     ctaText: 'Plan a Gathering'
   },
   '/work-friendly-cafe-hyderabad': {
-    title: 'Work-Friendly Cafe in Sainikpuri Hyderabad | High-Speed WiFi',
+    title: 'Work-Friendly Cafe in Banjara Hills Hyderabad | Ember & Oak Café',
     h1: 'Your Local Co-Working Sanctuary',
     subtitle: 'Boost your productivity with gigabit fiber internet, charging sockets under tables, ergonomic seating, and low-fi music.',
     image: '/coffee-hero.png',
     points: [
       'Lightning-fast Gigabit Fiber WiFi with coverage across all zones',
-      'Dedicated power outlets under almost every indoor table',
+      'Dedicated power outlets situated under almost every table',
       'A quiet, sun-lit industrial space designed for long work sessions',
       'Premium specialty caffeine to fuel your creative projects'
     ],
@@ -94,7 +95,6 @@ export default function SeoLandingPage() {
   useEffect(() => {
     if (pageData) {
       document.title = pageData.title;
-      // Scroll to top on page render
       window.scrollTo(0, 0);
     }
   }, [location.pathname, pageData]);
@@ -131,9 +131,9 @@ export default function SeoLandingPage() {
         
         <div style={{ zIndex: 1, maxWidth: '800px', padding: '0 20px', marginTop: '60px' }}>
           <span style={{ fontFamily: 'var(--font-menu)', color: 'var(--accent)', fontSize: '0.8rem', letterSpacing: '4px', textTransform: 'uppercase', display: 'block', marginBottom: '1rem' }}>
-            Exclusive Sainikpuri Destination
+            Exclusive Banjara Hills Destination
           </span>
-          <h1 style={{ fontFamily: 'var(--font-headings)', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', lineHeight: '1.2', fontWeight: '700' }}>
+          <h1 style={{ fontFamily: 'var(--font-headings)', fontSize: 'clamp(2.2rem, 5vw, 4.2rem)', lineHeight: '1.2', fontWeight: '700' }}>
             {pageData.h1}
           </h1>
           <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.7)', marginTop: '1rem', lineHeight: '1.6' }}>
@@ -150,10 +150,10 @@ export default function SeoLandingPage() {
             {/* Value Points */}
             <div>
               <h3 style={{ fontFamily: 'var(--font-headings)', fontSize: '2rem', fontStyle: 'italic', color: 'var(--accent)', marginBottom: '1.5rem' }}>
-                Why This Is It Cafe?
+                Why {SITE_CONFIG.name}?
               </h3>
               <p style={{ color: 'rgba(255,255,255,0.6)', lineHeight: '1.7', marginBottom: '2rem' }}>
-                We believe in creating more than just menus. We create spaces for connection, productivity, and culinary discovery. Here is what makes our Sainikpuri venue stand out:
+                We believe in creating more than just menus. We create spaces for connection, productivity, and culinary discovery. Here is what makes our Banjara Hills venue stand out:
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
@@ -180,7 +180,7 @@ export default function SeoLandingPage() {
                 Secure Your Spot
               </h4>
               <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.6)', lineHeight: '1.6', marginBottom: '2rem' }}>
-                Avoid wait times during busy peak hours. Book a reservation through our digital assistant in just 3 simple steps.
+                Avoid wait times during busy peak hours. Reserve a table through our digital assistant in 3 simple steps.
               </p>
               
               <button

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Wifi, Zap, Sofa, VolumeX, CheckCircle } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 
 const WORK_FEATURES = [
   {
@@ -61,7 +62,7 @@ export default function WorkChill() {
             </h3>
             
             <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1.05rem', lineHeight: '1.8' }}>
-              We know how hard it is to find a workspace that gets the environment right. At **This Is It Cafe**, we don't rush you off. We've built an ecosystem where productivity meets coffee culture.
+              We know how hard it is to find a workspace that gets the environment right. At <strong>{SITE_CONFIG.name}</strong>, we don't rush you off. We've built an ecosystem where productivity meets coffee culture.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem' }}>

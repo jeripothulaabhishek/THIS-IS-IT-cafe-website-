@@ -1,16 +1,6 @@
 import { Star } from 'lucide-react';
-
-const REVIEWS_ROW_1 = [
-  { name: 'Kunal K.', rating: 5, text: 'Tasty Food + Peaceful Environment + Soft Music = Good Vibes. Best spot in Sainikpuri.' },
-  { name: 'Nisha Reddy', rating: 5, text: 'Cute place serving great specialty coffee and amazing gourmet thin-crust pizza.' },
-  { name: 'Sameer Sen', rating: 4, text: 'Must try the Turkish eggs and french toast. The brunch layout is top-tier editorial!' }
-];
-
-const REVIEWS_ROW_2 = [
-  { name: 'Aman Agarwal', rating: 5, text: 'The gigabit WiFi is incredibly fast, power sockets under tables make remote work a breeze.' },
-  { name: 'Divya G.', rating: 5, text: 'Cinematic Korean Chicken! Shatteringly crisp wings glazed in real Gochujang.' },
-  { name: 'Preeti Deshmukh', rating: 5, text: 'Beautiful outdoor garden cafe seating. Clean, peaceful and premium hospitality.' }
-];
+import { REVIEWS_ROW_1, REVIEWS_ROW_2 } from '../data/testimonials';
+import { SITE_CONFIG } from '../config/site';
 
 export default function Reviews() {
   const list1 = [...REVIEWS_ROW_1, ...REVIEWS_ROW_1, ...REVIEWS_ROW_1];
@@ -37,22 +27,22 @@ export default function Reviews() {
               Loved By <span>Our Guests</span>
             </h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ fontSize: '3rem', fontWeight: '700', color: 'var(--accent)' }}>4.3</div>
+              <div style={{ fontSize: '3rem', fontWeight: '700', color: 'var(--accent)' }}>4.9</div>
               <div>
                 <div style={{ display: 'flex', gap: '0.2rem', marginBottom: '0.3rem' }}>
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={16} fill={i < 4 ? 'var(--accent)' : 'none'} stroke="var(--accent)" />
+                    <Star key={i} size={16} fill="var(--accent)" stroke="var(--accent)" />
                   ))}
                 </div>
                 <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-menu)' }}>
-                  2,345+ Google Reviews
+                  Demo Customer Reviews
                 </span>
               </div>
             </div>
           </div>
           <div>
             <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.6)', lineHeight: '1.8' }}>
-              We pride ourselves on delivering premium experiences. Don't just take our word for it—read through the feedback left by our vibrant Sainikpuri community of coffee aficionados, co-workers, and food lovers.
+              We pride ourselves on delivering premium culinary experiences at <strong>{SITE_CONFIG.name}</strong>. Here is sample feedback from our community of coffee aficionados, remote workers, and food lovers.
             </p>
           </div>
         </div>
